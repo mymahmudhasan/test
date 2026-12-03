@@ -106,10 +106,7 @@ function Ops() {
 
   if (!ready) return <div className="flex justify-center py-32"><Loader2 className="w-6 h-6 animate-spin text-primary" /></div>;
 
-  const filteredRows = rows.filter(r => {
-    if (tab === "deposits" && r.network === "GATEWAY" && r.status === "pending") return false;
-    return statusFilter === "all" || r.status === statusFilter;
-  });
+  const filteredRows = rows.filter(r => statusFilter === "all" || r.status === statusFilter);
 
   const getStatusColor = (status: string) => {
     switch (status) {

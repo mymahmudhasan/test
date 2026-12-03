@@ -5,10 +5,11 @@
 //     error logger plugins, and sandbox detection (port/host/strictPort).
 // You can pass additional config via defineConfig({ vite: { ... } }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
-import { ViteImageOptimizer } from 'vite-plugin-image-optimizer';
+import { nitro } from "nitro/vite";
+import { ViteImageOptimizer } from "vite-plugin-image-optimizer";
 
 // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-// @cloudflare/vite-plugin builds from this — wrangler.jsonc main alone is insufficient.
+// Cloudflare plugin is disabled so Nitro builds a Vercel-compatible SSR output.
 export default defineConfig({
   cloudflare: false,
   tanstackStart: {
@@ -16,16 +17,17 @@ export default defineConfig({
   },
   vite: {
     plugins: [
+      nitro(),
       ViteImageOptimizer({
         webp: { quality: 75 },
         png: { quality: 75 },
         jpeg: { quality: 75 },
-      })
+      }),
     ],
     build: {
       target: "es2022",
       cssTarget: "es2022",
       chunkSizeWarningLimit: 2000,
-    }
-  }
+    },
+  },
 });

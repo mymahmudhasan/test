@@ -238,8 +238,8 @@ function DepositPage() {
               <li key={d.id} className="py-3 flex items-center justify-between gap-3">
                 <div>
                   <p className="font-medium">
-                    ${Number(d.amount).toLocaleString()} {d.currency} 
-                    {d.network !== "GATEWAY" && <span className="text-xs text-muted-foreground"> · {d.network}</span>}
+                    ${Number(d.amount).toLocaleString()} {d.currency}
+                    {d.network && <span className="text-xs text-muted-foreground"> · {d.network}</span>}
                   </p>
                   <p className="text-xs text-muted-foreground">{new Date(d.created_at).toLocaleString()} {d.tx_hash ? `· ${d.tx_hash.slice(0, 16)}…` : ""}</p>
                   {d.admin_notes && <p className="text-xs text-muted-foreground mt-0.5">Admin: {d.admin_notes}</p>}
