@@ -1,0 +1,62 @@
+services:
+  # ============================================================================
+  # Instance A — Primary Worker (site1, Blue)
+  # ============================================================================
+  auratradeai-blue:
+    image: ${BLUE_IMAGE:-auratradeai:current}
+    container_name: auratradeai-blue
+    restart: always
+    environment:
+      - PORT=3000
+      - HOST=0.0.0.0
+      - INSTANCE_ID=site1-blue
+      - APP_VERSION=${APP_VERSION:-v2.1.0}
+    env_file:
+      - ${BLUE_ENV_FILE:-/var/www/auratradeai/.env}
+    ports:
+      - "127.0.0.1:3001:3000"
+    volumes:
+      - /var/www/auratradeai/uploads:/app/uploads
+    deploy:
+      resources:
+        limits:
+          cpus: "1.50"
+          memory: 1024M
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ============================================================================
+  # Instance B — Standby Worker (site2, Green)
+  # ============================================================================
+  auratradeai-green:
+    image: ${GREEN_IMAGE:-auratradeai:current}
+    container_name: auratradeai-green
+    restart: always
+    environment:
+      - PORT=3000
+      - HOST=0.0.0.0
+      - INSTANCE_ID=site2-green
+      - APP_VERSION=${APP_VERSION:-v2.1.0}
+    env_file:
+      - ${GREEN_ENV_FILE:-/var/www/auratradeai/.env.decoupled}
+    ports:
+      - "127.0.0.1:3002:3000"
+    volumes:
+      - /var/www/auratradeai/uploads:/app/uploads
+    deploy:
+      resources:
+        limits:
+          cpus: "1.50"
+          memory: 1024M
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
